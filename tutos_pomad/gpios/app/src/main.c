@@ -25,20 +25,38 @@
 #endif
 
 int main(void) {
-	uint32_t i;
+    uint8_t sent;
 
-	// Start GPIOA clock
-	RCC->AHBENR |= RCC_AHBENR_GPIOAEN;
+    // Configure System Clock
+//    SystemClock_Config();
 
-	// Configure PA5 as output
-	GPIOA->MODER &= ~GPIO_MODER_MODER5_Msk;
-	GPIOA->MODER |= (0x01 << GPIO_MODER_MODER5_Pos);
+// Initialize LED pin
+    BSP_LED_Init();
+    BSP_PB_Init();
+    BSP_Console_Init();
 
-	while(1) {
-		// LED toggle
-		GPIOA->ODR ^= GPIO_ODR_5;
+    // Turn LED Off
+    BSP_LED_Off();
 
-		// Wait
-		for(i=0; i<100000; i++);
-	}
+    uprintf("Console ready!\r\n");
+
+    while (1) {
+        // Turn LED On if User-Button is pushed down
+        if (BSP_PB_GetState() == 1) {
+            BSP_LED_On();
+
+            // Send '#' only once
+            if (sent == 0)
+            {
+                while ((USART2->ISR & USART_ISR_TC) != USART_ISR_TC);
+                USART2->TDR = 'X';
+                sent = 1;
+            }
+        }
+        // Otherwise turn LED Off
+        else {
+            BSP_LED_Off();
+            sent = 0;
+        }
+    }
 }
