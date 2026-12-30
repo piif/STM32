@@ -22,17 +22,45 @@
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
 #endif
 
+#define DELAY_ON	20000
+#define DELAY_OFF	100000
+
 int main(void)
 {
-    int i;
+    int i = 0, j = 0;
+    unsigned char state = 0;
 
-    *(int *)0x40021014 |=  (0x01 <<17U);
-    *(int *)0x48000000 &= ~(0xC00);
-    *(int *)0x48000000 |=  (0x01 <<10U);
+	*(int *)0x40021014 |=  (0x01 <<17U);
+	*(int *)0x48000000 &= ~(0xC00);
+	*(int *)0x48000000 |=  (0x01 <<10U);
 
-    while(1)
-    {
-    	*(int *)0x48000014 ^= 0x00000020U;
-    	for (i=0; i<100000; i++);
-    }
+	while(1)
+	{
+		switch (state)
+		{
+			case 0:
+			{
+				*(int *)0x48000014 &= ~0x00000020U;
+				i++;
+				if (i>DELAY_OFF)
+				{
+					i = 0;
+					j++;
+					state = 1;
+				}
+				break;
+			}
+			case 1:
+			{
+				*(int *)0x48000014 |= 0x00000020U;
+				i++;
+				if (i>DELAY_ON)
+				{
+					i = 0;
+					state = 0;
+				}
+				break;
+			}
+		}
+	}
 }
