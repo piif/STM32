@@ -32,7 +32,7 @@ int main(void) {
 
 	// Configure PA5 as output
 	GPIOA->MODER &= ~GPIO_MODER_MODER5_Msk;
-	GPIOA->MODER |= (0x01 <<GPIO_MODER_MODER5_Pos);
+	GPIOA->MODER |= (0x01 << GPIO_MODER_MODER5_Pos);
 
 	while(1) {
 		// LED toggle
