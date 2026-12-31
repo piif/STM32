@@ -1,10 +1,10 @@
 /**
  * from https://pomad.fr/tutorials/stm32_2026/clock_settings
- * Function to set clock to 48MHz
- * Todo : adapt it to set to some predefined clocks, for CPU and timers
  */
 
-static void SystemClock_Config() {
+#include "clock.h"
+
+void SystemClock_Config() {
     uint32_t    HSE_Status;
     uint32_t    PLL_Status;
     uint32_t    SW_Status;
