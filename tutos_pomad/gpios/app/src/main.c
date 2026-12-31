@@ -26,9 +26,10 @@
 
 int main(void) {
     uint8_t sent;
+    uint8_t count = 0;
 
     // Configure System Clock
-//    SystemClock_Config();
+    SystemClock_Config();
 
 // Initialize LED pin
     BSP_LED_Init();
@@ -46,15 +47,13 @@ int main(void) {
             BSP_LED_On();
 
             // Send '#' only once
-            if (sent == 0)
-            {
-                while ((USART2->ISR & USART_ISR_TC) != USART_ISR_TC);
-                USART2->TDR = 'X';
+            if (sent == 0) {
                 sent = 1;
+                count++;
+                uprintf("Press %d\n", count);
             }
-        }
+        } else {
         // Otherwise turn LED Off
-        else {
             BSP_LED_Off();
             sent = 0;
         }

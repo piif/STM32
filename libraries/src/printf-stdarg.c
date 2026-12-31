@@ -29,14 +29,14 @@
 
 #include <stdarg.h>
 #include "stm32f0xx.h"
+#include "console.h"
 
 static void printchar(char **str, int c) {
     if (str) {
         **str = c;
         ++(*str);
     } else {
-        while ((USART2->ISR & USART_ISR_TC) != USART_ISR_TC);
-        USART2->TDR = c;
+        BSP_Console_Putchar(c);
     }
 }
 

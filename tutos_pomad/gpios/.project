@@ -3,6 +3,7 @@
 	<name>gpios</name>
 	<comment></comment>
 	<projects>
+		<project>libraries</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>
